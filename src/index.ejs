@@ -6,12 +6,32 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>React Microfrontends</title>
   <meta name="importmap-type" use-injector />
-  <script type="injector-importmap" src="https://react.microfrontends.app/importmap.json"></script>
+  <script type="injector-importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@19.0.0",
+        "react-dom": "https://esm.sh/react-dom@19.0.0",
+        "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+        "single-spa": "https://esm.sh/single-spa@6.0.3",
+        "rxjs": "https://esm.sh/rxjs@7.8.1"
+      }
+    }
+  </script>
   <% if (isLocal) { %>
   <script type="injector-importmap">
     {
       "imports": {
-        "@react-mf/root-config": "//localhost:9000/react-mf-root-config.js"
+        "@react-mf/root-config": "//localhost:9000/react-mf-root-config.js",
+        "@react-mf/styleguide": "//localhost:9001/react-mf-styleguide.js",
+        "@react-mf/api": "//localhost:9002/react-mf-api.js",
+        "@react-mf/navbar": "//localhost:9003/react-mf-navbar.js",
+        "@react-mf/people": "//localhost:9004/react-mf-people.js",
+        "@react-mf/planets": "//localhost:9005/react-mf-planets.js",
+        "@react-mf/starships": "//localhost:9006/react-mf-starships.js",
+        "@react-mf/films": "//localhost:9007/react-mf-films.js",
+        "@react-mf/species": "//localhost:9008/react-mf-species.js",
+        "@react-mf/vehicles": "//localhost:9009/react-mf-vehicles.js",
+        "@react-mf/favorites": "//localhost:9010/react-mf-favorites.js"
       }
     }
   </script>
@@ -28,6 +48,21 @@
         <route path="planets">
           <application name="@react-mf/planets"></application>
         </route>
+        <route path="starships">
+          <application name="@react-mf/starships"></application>
+        </route>
+        <route path="films">
+          <application name="@react-mf/films"></application>
+        </route>
+        <route path="species">
+          <application name="@react-mf/species"></application>
+        </route>
+        <route path="vehicles">
+          <application name="@react-mf/vehicles"></application>
+        </route>
+        <route path="favorites">
+          <application name="@react-mf/favorites"></application>
+        </route>
         <redirect from="/earth" to="/planets"></redirect>
         <route default>
           <h1 class="flex flex-row justify-center p-16">
@@ -39,8 +74,8 @@
   </template>
 </head>
 <body>
-  <script src="https://react.microfrontends.app/deps/npm:import-map-overrides@6.1.0/dist/import-map-overrides.js"></script>
-  <script src="https://react.microfrontends.app/deps/npm:@single-spa/import-map-injector@3.0.0/lib/import-map-injector.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/import-map-overrides@6.1.0/dist/import-map-overrides.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@single-spa/import-map-injector@3.0.0/lib/import-map-injector.js"></script>
   <script>
     window.importMapInjector.initPromise.then(() => {
       import('@react-mf/root-config');
